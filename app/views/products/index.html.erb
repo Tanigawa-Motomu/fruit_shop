@@ -1,0 +1,18 @@
+<h1>商品一覧ページ</h1>
+<table class="index_table">
+    <tr>
+        <th>商品名</th>
+        <th>価格（円）</th>
+        <th>説明</th>
+        <th></th>
+    </tr>
+    
+    <% @products.each do |product| %>
+        <tr>
+            <td><%= product.name %></td>
+            <td class="align-r"><%= product.price %></td>
+            <td><%= product.description %></td>
+            <td class="align-c"><%= link_to '詳細', product_path(product.id) %></td>
+        </tr>
+    <% end %>
+</table>

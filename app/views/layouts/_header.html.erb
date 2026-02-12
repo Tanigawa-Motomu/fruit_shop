@@ -1,0 +1,25 @@
+<header>
+    <%if user_signed_in? %>
+        <li>
+            <%= link_to '商品一覧', products_path %>
+        </li>
+        <% if current_user.admin_flg == true %>
+            <li>
+                <%= link_to '新規登録', new_product_path %>
+            </li>
+        <% end %>
+        <li>
+            <%= link_to 'マイページ', mypage_path(current_user) %>
+        </li>
+        <li>
+            <%= link_to 'ログアウト', destroy_user_session_path, data: { turbo_method: :delete } %>
+        </li>
+    <% else %>
+        <li>
+            <%= link_to 'サインアップ', new_user_registration_path %>
+        </li>
+        <li>
+            <%= link_to 'ログイン', new_user_session_path %>
+        </li>
+    <% end %>
+</header>

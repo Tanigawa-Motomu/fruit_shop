@@ -1,0 +1,31 @@
+<h1>商品登録ページ</h1>
+<%= form_with model: @product do |f| %>
+  <% if @product.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@product.errors.count, "error") %>以下のエラーが発生しました。</h2>
+
+      <ul>
+        <% @product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+    <div>
+        <%= f.label :name, '商品名' %>
+        <%= f.text_field :name %>
+    </div>
+    <div>
+        <%= f.label :description, '商品説明' %>
+        <%= f.text_area :description %>
+    </div>
+    <div>
+        <%= f.label :price, '価格' %>
+        <%= f.number_field :price %>
+    </div>
+    <div>
+        <%= f.submit '登録' %>
+    </div>
+<% end %>
+
