@@ -73,5 +73,8 @@ Rails.application.configure do
   # Codespacesのホスト名を許可
   config.hosts << /.*\.app\.github\.dev/
 
-  config.action_controller.forgery_protection_origin_check = false
+  # Codespaces内でのみCSRFのOriginチェックを無効にする
+  if ENV["CODESPACES"] == "true"
+    config.action_controller.forgery_protection_origin_check = false
+  end
 end
