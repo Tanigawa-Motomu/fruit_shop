@@ -3,4 +3,7 @@ class OrdersController < ApplicationController
     @order = Order.new # 新しいオブジェクト
     @product = Product.find(params[:product_id]) # urlから商品取得
   end
+
+  def confirm
+  end
 end
